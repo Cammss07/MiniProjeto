@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Student Manager</h1>
+    <p>Gerencie estudantes facilmente</p>
+  </header>
+
+  <nav>
+    <button onclick="mostrarSecao('cadastro')">Cadastrar</button>
+    <button onclick="mostrarSecao('lista')">Listar</button>
+  </nav>
+
+  <section id="cadastro">
+    <h2>Cadastrar Estudante</h2>
+    <form id="formCadastro">
+      <label>Nome:</label>
+      <input type="text" id="nome" required>
+
+      <label>Idade:</label>
+      <input type="number" id="idade" required>
+
+      <label>Notas (separadas por vírgula):</label>
+      <input type="text" id="notas" placeholder="8,7,9,6" required>
+
+      <label>Email:</label>
+      <input type="email" id="email" required>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+  </section>
+
+  <section id="lista" style="display:none;">
+    <h2>Lista de Estudantes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Idade</th>
+          <th>Média</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaEstudantes"></tbody>
+    </table>
+  </section>
+
+  <script>
+    const estudantes = [];
+
+    function mostrarSecao(id) {
+      document.getElementById('cadastro').style.display = 'none';
+      document.getElementById('lista').style.display = 'none';
+      document.getElementById(id).style.display = 'block';
+    }
+
+    document.getElementById('formCadastro').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value;
+      const idade = parseInt(document.getElementById('idade').value);
+      const notas = document.getElementById('notas').value.split(',').map(Number);
+      const email = document.getElementById('email').value;
+      const media = notas.reduce((a,b)=>a+b,0)/notas.length;
+      let status = '';
+      if(media >= 7) status = 'Aprovado';
+      else if(media >= 5) status = 'Recuperação';
+      else status = 'Reprovado';
+
+      estudantes.push({nome, idade, media, status});
+      atualizarTabela();
+
+      e.target.reset();
+      alert('Estudante cadastrado com sucesso!');
+    });
+
+    function atualizarTabela() {
+      const tabela = document.getElementById('tabelaEstudantes');
+      tabela.innerHTML = '';
+      estudantes.forEach(est => {
+        tabela.innerHTML += `<tr>
+          <td>${est.nome}</td>
+          <td>${est.idade}</td>
+          <td>${est.media.toFixed(2)}</td>
+          <td>${est.status}</td>
+        </tr>`;
+      });
+    }
+  </script>
+</body>
+</html>
+
+/* style.css */
+* 
